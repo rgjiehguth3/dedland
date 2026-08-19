@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedland - Minecraft Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #b19cd9;
+            --secondary: #d4a5d4;
+            --accent: #ffd89b;
+            --dark: #2a1f3d;
+            --darker: #1a0f2e;
+            --light: #fef9f3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: rgba(31, 21, 51, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(232, 121, 249, 0.1) 100%);
+            border: 2px solid rgba(124, 58, 237, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2), 0 0 20px rgba(232, 121, 249, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .card p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .mechanic-code {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #00ff00;
+            overflow-x: auto;
+        }
+
+        .donate-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(232, 121, 249, 0.15) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .donate-card:hover {
+            box-shadow: 0 15px 40px rgba(232, 121, 249, 0.3);
+            transform: scale(1.03);
+        }
+
+        .donate-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1.5rem 0;
+            text-shadow: 0 0 10px rgba(232, 121, 249, 0.5);
+        }
+
+        .benefits {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .benefits li {
+            list-style: none;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .benefits li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--darker);
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--primary);
+            margin-top: 3rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .stat {
+            padding: 1.5rem;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .hero {
+            text-align: center;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .hero-text {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+            }
+        }
+
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(232, 121, 249, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(232, 121, 249, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="glow">⚔️ DEDLAND ⚔️</h1>
+        <p>Ванильный Minecraft сервер с неограниченными возможностями</p>
+    </header>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#mechanics">Механики</a>
+        <a href="#features">Возможности</a>
+        <a href="#donate">Донат</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+
+    <div class="container">
+        <section id="home" class="hero">
+            <h2>Добро пожаловать на Dedland</h2>
+            <p class="hero-text">
+                Самый продвинутый ванильный сервер с уникальными механиками, кастомизацией и регулярными ивентами!<br>
+                Присоединяйтесь к нашему сообществу уже сегодня и откройте для себя новый уровень Minecraft.
+            </p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Онлайн Сейчас</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Событий в месяц</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Онлайн</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mechanics">
+            <h2>🎮 Игровые Механики</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <h3>🍓 Сладкие Ягоды</h3>
+                    <p>Используй сладкие ягоды, чтобы изменить свой статус в игре! Становись маленьким светящимся, или большим булешем — выбор за тобой!</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">Ягоды найдешь по всему миру или получишь у других игроков</p>
+                </div>
+
+                <div class="card">
+                    <h3>🖼️ Свои Картинки</h3>
+                    <p>Хочешь украсить свой дом своей картинкой? Возьми карты в руку и используй команду:</p>
+                    <div class="mechanic-code">/imageframe create &lt;name&gt; &lt;url&gt; &lt;width&gt; &lt;height&gt;</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Ставь картины с любыми изображениями!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎵 Музыка с YouTube</h3>
+                    <p>Слушай любимую музыку прямо в игре! Используй команду для воспроизведения:</p>
+                    <div class="mechanic-code">/disc burn &lt;ссылка_на_youtube&gt;</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Спонсоры получают приоритет на музыку</p>
+                </div>
+
+                <div class="card">
+                    <h3>📏 Изменение Размера</h3>
+                    <p>Желаешь выделяться? Спонсоры могут в любой момент изменить свой размер командой:</p>
+                    <div class="mechanic-code">/resize &lt;размер&gt;</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Будь в два раза больше или меньше!</p>
+                </div>
+
+                <div class="card">
+                    <h3>✨ Спецэффекты /qq</h3>
+                    <p>Спонсоры получают доступ к эксклюзивной команде для активации крутых партиклей:</p>
+                    <div class="mechanic-code">/qq</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Светящиеся эффекты, которые никого не оставят равнодушным!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 Кастомная Косметика</h3>
+                    <p>Спонсоры получают уникальную кастомную косметику, которая выделит их среди других игроков.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Измени свой внешний вид и покажи всем, кто ты!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>⭐ Почему Выбирают Dedland?</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <h3>🌱 Ванильный Опыт</h3>
+                    <p>Чистый Minecraft без перегруза модами. Только самое необходимое для комфорта и удовольствия.</p>
+                </div>
+                <div class="card">
+                    <h3>🎉 Постоянные Ивенты</h3>
+                    <p>Каждый день новые события, конкурсы и испытания! Никогда не будет скучно на нашем сервере.</p>
+                </div>
+                <div class="card">
+                    <h3>👥 Дружное Сообщество</h3>
+                    <p>Присоединись к тысячам игроков, которые ценят качество игры и отличное общение.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="donate">
+            <h2>💎 Купить Спонсорство</h2>
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.1rem;">
+                Получи эксклюзивный доступ к премиум-функциям и выделись на сервере!
+            </p>
+            
+            <div style="display: flex; justify-content: center;">
+                <div class="donate-card" style="max-width: 500px; width: 100%;">
+                    <h3>👑 СПОНСОР</h3>
+                    <div class="price" id="price">250₽</div>
+                    
+                    <ul class="benefits">
+                        <li><strong>Доступ к новым функциям</strong> сервера</li>
+                        <li><strong>Партинклы и эффекты</strong> (/qq)</li>
+                        <li><strong>Команда /resize</strong> — изменяй размер в любой момент</li>
+                        <li><strong>Кастомная косметика</strong> для выделения</li>
+                        <li><strong>Приоритет на музыку</strong> на сервере</li>
+                        <li><strong>Поддержка сервера</strong> и его развития</li>
+                    </ul>
+
+                    <button class="btn" onclick="buySponsorship()">Купить Спонсорство</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>📞 Контакты</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <h3>Discord</h3>
+                    <p>Присоединись к нашему дискорд серверу для общения, получения помощи и участия в ивентах.</p>
+                    <button class="btn" onclick="openDiscord()">Перейти на Discord</button>
+                </div>
+                <div class="card">
+                    <h3>IP Сервера</h3>
+                    <p>d2.rustix.me:25019</p>
+                    <button class="btn" onclick="copyIP()">Скопировать IP</button>
+                </div>
+                <div class="card">
+                    <h3>Поддержка</h3>
+                    <p>Возникли вопросы? Напиши @SOA в Discord!</p>
+                    <button class="btn" onclick="openDiscord()">Открыть Discord</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Dedland Minecraft Server. Все права защищены.</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">Сервер не принадлежит Mojang Studios</p>
+    </footer>
+
+    <script>
+        // Плавная прокрутка к секциям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Копирование IP
+        function copyIP() {
+            navigator.clipboard.writeText('d2.rustix.me:25019');
+            alert('✨ IP скопирован в буфер обмена!');
+        }
+
+        // Покупка спонсорства
+        function buySponsorship() {
+            alert('🎉 Спасибо за интерес!\n\nДля покупки спонсорства:\n1. Присоединись к нашему Discord\n2. Напиши @SOA\n3. Обсуди детали\n\nОн тебе всё настроит!');
+        }
+
+        // Переход на Discord
+        function openDiscord() {
+            window.open('https://discord.gg/YVAh4tguJ', '_blank');
+        }
+
+        // Отправка письма
+        function mailto() {
+            window.location.href = 'mailto:support@dedland.pro?subject=Вопрос о сервере Dedland';
+        }
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+
+        // CSS для анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
